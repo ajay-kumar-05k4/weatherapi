@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="index.css" rel="stylesheet">
+    <title>LIVE WEATHER APP</title>
+  </head>
+  <body>
+    <div class="searchBar">
+        <div class="searchBarParentDiv">
+            <div class="input-group">
+                <input type="text" class="form-control inputField" placeholder="Search city (e.g., London)">
+                <button class="btn btn-primary" type="button" id="searchBtn">Search</button>
+            </div>
+        </div>
+    </div>
+    <div class="mainContentParentDiv d-flex" >
+        <div class="leftDiv">
+            <div class="leftChild card shadow-sm">
+                <div class="card-body currentTempDiv">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="unitsToggle">
+                            <button class="btn btn-sm btn-primary me-2" id="unitC">°C</button>
+                            <button class="btn btn-sm btn-outline-primary" id="unitF">°F</button>
+                        </div>
+                        <div>
+                            <span class="badge bg-secondary" id="currentCountry"></span>
+                        </div>
+                    </div>
+                    <div class="loading d-none" id="loadingCurrent">Loading…</div>
+                    <div class="error d-none" id="errorCurrent">Error</div>
+                    <h2 class="h4">Enter a city to get weather</h2>
+                    <div id="currentDetails" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+        <div class="rightDiv">
+            <div class="rightChild card shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3">
+                        <div id="heroCity" class="h4 mb-1">Weather</div>
+                        <div id="heroDesc" class="text-muted">—</div>
+                    </div>
+                    <div class="d-flex justify-content-center align-items-center mb-2">
+                        <img id="heroIcon" alt="" width="72" height="72" class="me-2">
+                        <div id="heroTemp" class="display-4 fw-bold">--</div>
+                    </div>
+                    <div id="heroHiLo" class="mb-3">—</div>
+                    <div class="row text-start small gy-2" id="heroStats">
+                        <div class="col-6">Feels: <span id="heroFeels">—</span></div>
+                        <div class="col-6">Humidity: <span id="heroHumidity">—</span></div>
+                        <div class="col-6">Wind: <span id="heroWind">—</span></div>
+                        <div class="col-6">Pressure: <span id="heroPressure">—</span></div>
+                        <div class="col-6">Visibility: <span id="heroVisibility">—</span></div>
+                        <div class="col-6">Sunrise: <span id="heroSunrise">—</span></div>
+                        <div class="col-6">Sunset: <span id="heroSunset">—</span></div>
+                    </div>
+                    <hr class="my-3">
+                    <div class="timeWidget">
+                        <div id="timeString">--:--:--</div>
+                        <div id="dateString">Loading date…</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="forecastBar">
+        <div class="container-fluid h-100">
+            <div class="d-flex align-items-center justify-content-between px-3 pt-2">
+                <h3 class="h5 m-0">5-Day Forecast</h3>
+                <div>
+                    <div class="loading d-none" id="loadingForecast">Loading…</div>
+                    <div class="error d-none" id="errorForecast">Error</div>
+                </div>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-2 p-3 h-75" id="forecastGrid"></div>
+        </div>
+    </div>
+
+    <section class="moreInfo py-4">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="card glass-card h-100">
+                        <div class="card-body">
+                            <h4 class="h5 mb-3">Next Hours</h4>
+                            <div id="hourlyStrip" class="d-flex overflow-auto gap-2 hourly-strip"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card glass-card h-100">
+                        <div class="card-body">
+                            <h4 class="h5 mb-3">About This Weather App</h4>
+                            <p class="mb-2">Powered by OpenWeather data for current conditions and multi‑day forecasts. Units can be toggled between Celsius and Fahrenheit, and your last city is remembered on this device.</p>
+                            <div class="accordion" id="aboutAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                            Data Sources
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#aboutAccordion">
+                                        <div class="accordion-body">
+                                            Current weather and 5‑day/3‑hour forecasts are fetched from OpenWeather endpoints.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                            Tips
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#aboutAccordion">
+                                        <div class="accordion-body">
+                                            Use the unit toggle for °C/°F, and try searching different cities to compare conditions. The theme adapts to the current sky conditions.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+
+    <script src="script.js"></script>
+
+  </body>
+</html>
